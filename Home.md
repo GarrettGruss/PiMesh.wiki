@@ -12,6 +12,23 @@ sudo apt install batctl -y
 ```bash
 echo 'denyinterfaces wlan0' | sudo tee --append /etc/dhcpcd.conf
 ```
+**For Network Manager:**
+Create a configuration file to ignore wlan0:
+
+```bash
+sudo nano /etc/NetworkManager/conf.d/ignore-wlan0.conf
+```
+
+Add the following content:
+```plaintext
+[keyfile]
+unmanaged-devices=interface-name:wlan0
+```
+
+Restart Network Manager:
+```bash
+sudo systemctl restart NetworkManager
+```
 ***
 **Configure Mesh Networking**
 Using your preferred editor create a file ~/start-batman-adv.sh
