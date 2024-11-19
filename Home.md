@@ -7,6 +7,11 @@ sudo apt update && sudo apt upgrade -y
 ```bash
 sudo apt install batctl -y
 ```
+
+**Stop the DHCP process from trying to manage the wireless lan interface by issuing the following command :**
+```bash
+echo 'denyinterfaces wlan0' | sudo tee --append /etc/dhcpcd.conf
+```
 ***
 **Configure Mesh Networking**
 Using your preferred editor create a file ~/start-batman-adv.sh
