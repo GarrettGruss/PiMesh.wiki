@@ -3,16 +3,16 @@ Steps:
 1. Install Dependencies
 Update and install the necessary tools:
 
-bash
-Copy code
+```bash
 sudo apt update
 sudo apt install batctl iw wireless-tools
+```
 2. Enable BATMAN-Adv
 Load the BATMAN-Adv kernel module:
 
-bash
-Copy code
+```bash
 sudo modprobe batman-adv
+```
 3. Configure Wi-Fi Interface
 Identify your Wi-Fi interface:
 
