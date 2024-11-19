@@ -1,4 +1,4 @@
-Updated Script 1: install_batman_dependencies.sh
+Script 1: install_batman_dependencies.sh
 This script installs dependencies, creates a default configuration file, and sets up a Systemd service for auto-start.
 
 ```bash
@@ -68,7 +68,7 @@ echo "Initial setup complete. Edit /etc/batman_mesh_config if necessary."
 ```
 ***
 
-Updated Script 2: start_batman_mesh.sh
+Script 2: start_batman_mesh.sh
 This script reads the configuration file and starts the BATMAN mesh client.
 
 ```bash
