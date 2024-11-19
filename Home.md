@@ -5,7 +5,7 @@ Update and install the necessary tools:
 
 ```bash
 sudo apt update
-sudo apt install batctl iw wireless-tools
+sudo apt install batctl
 ```
 2. Enable BATMAN-Adv
 Load the BATMAN-Adv kernel module:
