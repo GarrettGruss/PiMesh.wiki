@@ -6,8 +6,8 @@ Install Dependencies:
 Update and install necessary tools:
 bash
 Copy code
-`sudo apt update`
-`sudo apt install batctl iw wireless-tools`
+`sudo apt update
+sudo apt install batctl iw wireless-tools`
 Enable BATMAN-Adv:
 
 Load the BATMAN-Adv kernel module:
