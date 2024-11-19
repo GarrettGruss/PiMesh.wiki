@@ -5,17 +5,35 @@ sudo apt update && sudo apt upgrade -y
 
 **Install Required Tools**
 ```bash
-sudo apt install wireless-tools batctl net-tools -y
+sudo apt install batctl -y
 ```
 ***
 **Configure Mesh Networking**
+Using your preferred editor create a file ~/start-batman-adv.sh
+`nano ~/start-batman-adv.sh`
 ```bash
+#!/bin/bash
+# batman-adv interface to use
+sudo batctl if add wlan0
+sudo ifconfig bat0 mtu 1468
+
+# Tell batman-adv this is a gateway client
+sudo batctl gw_mode client
+
+# Activates batman-adv interfaces
+# todo: Make the following settings configurable in a config file.
 sudo ifconfig wlan0 down
 sudo iwconfig wlan0 mode ad-hoc
 sudo iwconfig wlan0 essid "MeshNetwork"
 sudo iwconfig wlan0 channel 1
 sudo ifconfig wlan0 up
+sudo ifconfig bat0 up
 ```
+Make the start-batman-adv.sh file executable with command
+```bash
+chmod +x ~/start-batman-adv.sh
+```
+
 
 ***
 #Assign IP Addresses
