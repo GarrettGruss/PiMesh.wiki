@@ -25,7 +25,6 @@ Bring the interface down and configure it:
 sudo ip link set wlan0 down
 sudo iwconfig wlan0 mode ad-hoc
 sudo iwconfig wlan0 essid "MeshNetwork"
-sudo iwconfig wlan0 ap 02:12:34:56:78:9A
 sudo iwconfig wlan0 channel 1
 sudo ip link set wlan0 up
 ```
