@@ -16,24 +16,25 @@ sudo modprobe batman-adv
 3. Configure Wi-Fi Interface
 Identify your Wi-Fi interface:
 
-bash
-Copy code
+```bash
 iwconfig
+```
 Bring the interface down and configure it:
 
-bash
-Copy code
+```bash
 sudo ip link set wlan0 down
 sudo iwconfig wlan0 mode ad-hoc
 sudo iwconfig wlan0 essid "MeshNetwork"
 sudo iwconfig wlan0 ap 02:12:34:56:78:9A
 sudo iwconfig wlan0 channel 1
 sudo ip link set wlan0 up
+```
 4. Add Interface to BATMAN-Adv
 Add the Wi-Fi interface to BATMAN-Adv and bring up the bat0 interface:
 
-bash
+```bash
 Copy code
 sudo batctl if add wlan0
 sudo ip link set up dev bat0
+```
 Save and apply these configurations to start your BATMAN-Adv mesh network.
