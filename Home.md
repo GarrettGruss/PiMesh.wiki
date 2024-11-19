@@ -32,7 +32,7 @@ sudo systemctl restart NetworkManager
 ***
 **Configure Mesh Networking**
 Using your preferred editor create a file ~/start-batman-adv.sh
-`nano ~/start-batman-adv.sh`
+`nano /usr/local/bin/start-batman-adv.sh`
 ```bash
 #!/bin/bash
 # batman-adv interface to use
@@ -60,6 +60,6 @@ chmod +x ~/start-batman-adv.sh
 `sudo nano /etc/rc.local`
 and insert:
 ```bash
-/home/pi/start-batman-adv.sh &
+/usr/local/bin/start-batman-adv.sh &
 ```
 before the last line: exit 0
