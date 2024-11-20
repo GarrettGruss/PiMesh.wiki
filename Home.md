@@ -1,5 +1,4 @@
 # Setup
-***
 **Update System**
 ```bash
 sudo apt update && sudo apt upgrade -y
@@ -47,7 +46,6 @@ and insert:
 ```
 before the last line: exit 0
 
-***
 # Client Mode
 
 ```bash
@@ -71,7 +69,6 @@ sudo ifconfig bat0 up
 ```
 
 #  Gateway Mode
-***
 Install the DHCP software with command : `sudo apt-get install -y dnsmasq`
 Configure the DHCP server by editing the dnsmasq.conf file as root user: `sudo nano /etc/dnsmasq.conf`
 and add the following lines to the end of the file:
@@ -101,8 +98,8 @@ sudo ifconfig wlan0 up
 sudo ifconfig bat0 up
 sudo ifconfig bat0 192.168.199.1/24
 ```
+
 # Bridge Mode
-***
 1. Install the bridge utilities using command : `sudo apt-get install -y bridge-utils`
 2. Create an interface config for the eth0 interface. This will allow the ethernet port to be hotplugged, which means the ethernet cable can be connected and disconnected. Do this by creating file **/etc/network/interfaces.d/eth0** as root user `sudo nano /etc/network/interfaces.d/eth` and setting the content to:
 ```bash
