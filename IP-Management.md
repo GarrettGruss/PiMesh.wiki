@@ -16,7 +16,7 @@ A BATMAN-adv mesh network is inherently decentralized and designed for dynamic e
 1. Random Generation of ULA Prefix
 Each node independently generates a ULA prefix following these steps:
 * Generate a random 40-bit global ID to avoid conflicts with other nodes' ULA prefixes.
-   * Example: `fdxx:xxxx:xxxx::/48`, where the x values are random.
+ * Example: `fdxx:xxxx:xxxx::/48`, where the x values are random.
    * Use a secure random generator to ensure uniqueness.
 * Use this prefix for the node's local subnet and any addresses it assigns to devices or services.
 
