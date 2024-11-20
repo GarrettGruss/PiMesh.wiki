@@ -42,16 +42,6 @@ sudo ifconfig bat0 mtu 1468
 # Tell batman-adv this is a gateway client
 sudo batctl gw_mode client
 
-**Make sure the startup script gets called by editing file /etc/rc.local as root user, e.g.**
-`sudo nano /etc/rc.local`
-and insert:
-```bash
-/usr/local/bin/start-batman-adv.sh &
-```
-before the last line: exit 0
-
-#Client Mode
-***
 # Activates batman-adv interfaces
 # todo: Make the following settings configurable in a config file.
 sudo ifconfig wlan0 down
@@ -66,8 +56,10 @@ Make the start-batman-adv.sh file executable with command
 chmod +x ~/start-batman-adv.sh
 ```
 
-#Gateway Mode
-***
-
-#Bridge Mode
-***
+**Make sure the startup script gets called by editing file /etc/rc.local as root user, e.g.**
+`sudo nano /etc/rc.local`
+and insert:
+```bash
+/usr/local/bin/start-batman-adv.sh &
+```
+before the last line: exit 0
