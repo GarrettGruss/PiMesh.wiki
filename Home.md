@@ -46,7 +46,7 @@ and insert:
 before the last line: exit 0
 
 ***
-#Client Mode
+# Client Mode
 
 ```bash
 #!/bin/bash
