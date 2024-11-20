@@ -50,7 +50,7 @@ sudo crontab -e
 ```
 Add the line:
 ```bash
-@reboot python3 /path/to/generate_ula.py
+@reboot python3 /usr/local/bin/generate_ula.py
 ```
 
 **Verify the Result**
