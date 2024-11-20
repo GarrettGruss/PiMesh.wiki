@@ -1,16 +1,16 @@
-Understanding ULA in IPv6
+# Understanding ULA in IPv6
 Unique Local Addresses (ULAs) in IPv6 are designed for private use within an organization or a limited scope, similar to private IPv4 addresses (e.g., 192.168.x.x). The ULA format is:
 
-arduino
-Copy code
+```arduino
 fc00::/7
-The first 7 bits are fixed as fc or fd.
-The next 1 bit (L bit) determines whether the address is globally managed (0) or locally managed (1).
-The subsequent 40 bits form a randomly generated global ID, ensuring uniqueness across different networks.
-The remaining 16 bits can be used for subnets.
-For decentralized assignment, locally managed ULAs (fd00::/8) are preferred, as they do not require coordination with a central authority.
+```
+* The first 7 bits are fixed as fc or fd.
+* The next 1 bit (L bit) determines whether the address is globally managed (0) or locally managed (1).
+* The subsequent 40 bits form a randomly generated global ID, ensuring uniqueness across different networks.
+* The remaining 16 bits can be used for subnets.
+For decentralized assignment, locally managed ULAs (`fd00::/8`) are preferred, as they do not require coordination with a central authority.
 
-Decentralized IP Assignment in BATMAN-adv Mesh
+# Decentralized IP Assignment in BATMAN-adv Mesh
 A BATMAN-adv mesh network is inherently decentralized and designed for dynamic environments. Here’s how ULA addresses can be assigned in such a setup:
 
 1. Random Generation of ULA Prefix
