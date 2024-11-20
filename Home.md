@@ -1,3 +1,5 @@
+# Setup
+***
 **Update System**
 ```bash
 sudo apt update && sudo apt upgrade -y
@@ -66,4 +68,60 @@ sudo iwconfig wlan0 essid "MeshNetwork"
 sudo iwconfig wlan0 channel 1
 sudo ifconfig wlan0 up
 sudo ifconfig bat0 up
+```
+
+#  Gateway Mode
+***
+Install the DHCP software with command : `sudo apt-get install -y dnsmasq`
+Configure the DHCP server by editing the dnsmasq.conf file as root user: `sudo nano /etc/dnsmasq.conf`
+and add the following lines to the end of the file:
+```bash
+interface=bat0
+dhcp-range=192.168.199.2,192.168.199.99,255.255.255.0,12h
+```
+Change the startup file to add the routing rules to forward mesh traffic to the home/office network and do the Network Address Translation on the reply. Set the node as a mesh gateway and also configure the gateway interface IP address. To do this update the start-batman-adv.sh file and change the content to:
+```bash
+#!/bin/bash
+# /usr/local/bin/start-batman-adv.sh
+# batman-adv interface to use
+sudo batctl if add wlan0
+sudo ifconfig bat0 mtu 1468
+
+# Tell batman-adv this is an internet gateway
+sudo batctl gw_mode server
+
+# Enable port forwarding
+sudo sysctl -w net.ipv4.ip_forward=1
+sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+sudo iptables -A FORWARD -i eth0 -o bat0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+sudo iptables -A FORWARD -i bat0 -o eth0 -j ACCEPT
+
+# Activates batman-adv interfaces
+sudo ifconfig wlan0 up
+sudo ifconfig bat0 up
+sudo ifconfig bat0 192.168.199.1/24
+```
+# Bridge Mode
+***
+1. Install the bridge utilities using command : `sudo apt-get install -y bridge-utils`
+2. Create an interface config for the eth0 interface. This will allow the ethernet port to be hotplugged, which means the ethernet cable can be connected and disconnected. Do this by creating file **/etc/network/interfaces.d/eth0** as root user `sudo nano /etc/network/interfaces.d/eth` and setting the content to:
+```bash
+#!/bin/bash
+# batman-adv interface to use
+sudo batctl if add wlan0
+sudo ifconfig bat0 mtu 1468
+
+sudo brctl addbr br0
+sudo brctl addif br0 eth0 bat0
+
+# Tell batman-adv this is a gateway client
+sudo batctl gw_mode client
+
+# Activates batman-adv interfaces
+sudo ifconfig wlan0 up
+sudo ifconfig bat0 up
+
+# Restart DHCP now bridge and mesh network are up
+sudo dhclient -r br0
+sudo dhclient br0
 ```
