@@ -52,3 +52,11 @@ Add the line:
 ```bash
 @reboot python3 /path/to/generate_ula.py
 ```
+
+**Verify the Result**
+Check the assigned IP address:
+
+```bash
+ip addr show bat0
+```
+Verify that the ULA prefix is correctly assigned to the interface.
