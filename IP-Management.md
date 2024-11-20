@@ -40,3 +40,15 @@ To prevent overlapping ULA prefixes:
 **6. Optional: Node Identification in Addresses**
 * Incorporate part of the node's unique identifier (e.g., MAC address or BATMAN-adv originator ID) into its IPv6 address for additional uniqueness.
    * For example: `fdxx:xxxx:xxxx::<node-id>`.
+# ManageULA.py
+ManageULA.py is used to perform automatic ULA self-assignment.
+
+To run the script automatically on boot:
+Edit the crontab:
+```bash
+sudo crontab -e
+```
+Add the line:
+```bash
+@reboot python3 /path/to/generate_ula.py
+```
