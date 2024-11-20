@@ -42,7 +42,7 @@ chmod +x ~/start-batman-adv.sh
 `sudo nano /etc/rc.local`
 and insert:
 ```bash
-/usr/local/bin/start-batman-adv.sh &
+/usr/local/bin/start-batman-adv.sh
 ```
 before the last line: exit 0
 
