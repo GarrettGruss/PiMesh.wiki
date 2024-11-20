@@ -94,6 +94,10 @@ sudo iptables -A FORWARD -i eth0 -o bat0 -m conntrack --ctstate RELATED,ESTABLIS
 sudo iptables -A FORWARD -i bat0 -o eth0 -j ACCEPT
 
 # Activates batman-adv interfaces
+sudo ifconfig wlan0 down
+sudo iwconfig wlan0 mode ad-hoc
+sudo iwconfig wlan0 essid "MeshNetwork"
+sudo iwconfig wlan0 channel 1
 sudo ifconfig wlan0 up
 sudo ifconfig bat0 up
 sudo ifconfig bat0 192.168.199.1/24
@@ -115,6 +119,10 @@ sudo brctl addif br0 eth0 bat0
 sudo batctl gw_mode client
 
 # Activates batman-adv interfaces
+sudo ifconfig wlan0 down
+sudo iwconfig wlan0 mode ad-hoc
+sudo iwconfig wlan0 essid "MeshNetwork"
+sudo iwconfig wlan0 channel 1
 sudo ifconfig wlan0 up
 sudo ifconfig bat0 up
 
