@@ -29,12 +29,28 @@ Restart Network Manager:
 ```bash
 sudo systemctl restart NetworkManager
 ```
-***
-**Configure Mesh Networking**
 Using your preferred editor create a file ~/start-batman-adv.sh
 `nano /usr/local/bin/start-batman-adv.sh`
+
+Make the start-batman-adv.sh file executable with command
+```bash
+chmod +x ~/start-batman-adv.sh
+```
+
+**Make sure the startup script gets called by editing file /etc/rc.local as root user, e.g.**
+`sudo nano /etc/rc.local`
+and insert:
+```bash
+/usr/local/bin/start-batman-adv.sh &
+```
+before the last line: exit 0
+
+***
+#Client Mode
+
 ```bash
 #!/bin/bash
+# /usr/local/bin/start-batman-adv.sh
 # batman-adv interface to use
 sudo batctl if add wlan0
 sudo ifconfig bat0 mtu 1468
@@ -51,15 +67,3 @@ sudo iwconfig wlan0 channel 1
 sudo ifconfig wlan0 up
 sudo ifconfig bat0 up
 ```
-Make the start-batman-adv.sh file executable with command
-```bash
-chmod +x ~/start-batman-adv.sh
-```
-
-**Make sure the startup script gets called by editing file /etc/rc.local as root user, e.g.**
-`sudo nano /etc/rc.local`
-and insert:
-```bash
-/usr/local/bin/start-batman-adv.sh &
-```
-before the last line: exit 0
