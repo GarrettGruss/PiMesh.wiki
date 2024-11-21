@@ -28,25 +28,6 @@ sudo apt install -y docker-ce docker-ce-cli containerd.io
 ```bash
 docker --version
 ```
-Install k3s
-1. Install k3s on the Master Node:
-```bash
-curl -sfL https://get.k3s.io | sh -s - server --node-external-ip=192.168.1.100 --disable traefik
-```
-* Flags:
-   * node-external-ip: Assign the VIP as the external IP.
-   * disable traefik: Disable the default ingress controller (optional).
-2. Check Cluster Status
-```bash
-sudo k3s kubectl get nodes
-```
-3. Configure `kubectl` on Your System:
-```bash
-mkdir -p $HOME/.kube
-sudo cp /etc/rancher/k3s/k3s.yaml $HOME/.kube/config
-sudo chown $(id -u):$(id -g) $HOME/.kube/config
-```
-
 ## Disable Swap
 ```bash
 sudo swapoff -a
@@ -88,7 +69,24 @@ sudo systemctl start keepalived
 5: Test the VIP
 Run `ip addr` on the active node to verify the VIP is assigned.
 Stop `keepalived` on the active node and ensure the VIP migrates to a backup node.
-
+## Install k3s
+1. Install k3s on the Master Node:
+```bash
+curl -sfL https://get.k3s.io | sh -s - server --node-external-ip=192.168.1.100 --disable traefik
+```
+* Flags:
+   * node-external-ip: Assign the VIP as the external IP.
+   * disable traefik: Disable the default ingress controller (optional).
+2. Check Cluster Status
+```bash
+sudo k3s kubectl get nodes
+```
+3. Configure `kubectl` on Your System:
+```bash
+mkdir -p $HOME/.kube
+sudo cp /etc/rancher/k3s/k3s.yaml $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
+```
 Run `kubeadm init` with the necessary flags to configure a multi-role setup.
 ```bash
 kubeadm init --control-plane-endpoint=192.168.1.100:6443 --pod-network-cidr=10.244.0.0/16
