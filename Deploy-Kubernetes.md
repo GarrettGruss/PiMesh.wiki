@@ -28,6 +28,22 @@ sudo apt install -y docker-ce docker-ce-cli containerd.io
 ```bash
 docker --version
 ```
+Install Kubernetes
+1. Add the Kubernetes package repository
+```bash
+sudo apt install -y apt-transport-https curl
+curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
+echo "deb https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+```
+2. Update the package index:
+```bash
+sudo apt update
+```
+3. Install `kubeadm`, `kubectl`, and `kubelet`
+```bash
+sudo apt install -y kubeadm kubelet kubectl
+```
+
 ## Disable Swap
 ```bash
 sudo swapoff -a
