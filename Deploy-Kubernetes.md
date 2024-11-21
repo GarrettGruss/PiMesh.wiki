@@ -81,27 +81,6 @@ curl -sfL https://get.k3s.io | sh -s - server --node-external-ip=192.168.1.100 -
 ```bash
 sudo k3s kubectl get nodes
 ```
-3. Configure `kubectl` on Your System:
-```bash
-mkdir -p $HOME/.kube
-sudo cp /etc/rancher/k3s/k3s.yaml $HOME/.kube/config
-sudo chown $(id -u):$(id -g) $HOME/.kube/config
-```
-Run `kubeadm init` with the necessary flags to configure a multi-role setup.
-```bash
-kubeadm init --control-plane-endpoint=192.168.1.100:6443 --pod-network-cidr=10.244.0.0/16
-```
-Replace `<cluster-endpoint>` with a virtual IP or DNS name if using HA, and `<network-cidr>` with the CIDR block for the pod network (e.g., `192.168.0.0/16` for Calico).
-## Configure kubectl
-```bash
-mkdir -p $HOME/.kube
-sudo cp /etc/kubernetes/admin.conf $HOME/.kube/config
-sudo chown $(id -u):$(id -g) $HOME/.kube/config
-```
-## Install a Pod Network
-```bash
-kubectl apply -f https://docs.projectcalico.org/manifests/calico.yaml
-```
 ## Configure Additional Nodes
 ### Join the Nodes
 ```bash
