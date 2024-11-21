@@ -33,10 +33,46 @@ docker --version
 sudo swapoff -a
 sed -i '/ swap / s/^/#/' /etc/fstab
 ```
+## Set up virtual IP (VIP)
+`keepalived` ensures the VIP is active on one of the control plane nodes at all times. If the node hosting the VIP fails, it will move to another node.
+1. Install `keepalived` On all control plane nodes
+```bash
+sudo apt install keepalived -y
+```
+2. Configure keepalived
 ## Initialize cluster
+```bash
+sudo nano /etc/keepalived/keepalived.conf
+```
+3. Use the following example configuration:
+```bash
+vrrp_instance VI_1 {
+    state MASTER  # Set to BACKUP on other nodes
+    interface eth0  # Replace with your network interface name
+    virtual_router_id 51
+    priority 100  # Use lower priority (e.g., 90) on other nodes
+    advert_int 1
+    authentication {
+        auth_type PASS
+        auth_pass 1234
+    }
+    virtual_ipaddress {
+        192.168.1.100  # Replace with your desired VIP
+    }
+}
+```
+4. Start keepalived
+```bash
+sudo systemctl enable keepalived
+sudo systemctl start keepalived
+```
+5: Test the VIP
+Run `ip addr` on the active node to verify the VIP is assigned.
+Stop `keepalived` on the active node and ensure the VIP migrates to a backup node.
+
 Run `kubeadm init` with the necessary flags to configure a multi-role setup.
 ```bash
-kubeadm init --control-plane-endpoint=<cluster-endpoint> --pod-network-cidr=<network-cidr>
+kubeadm init --control-plane-endpoint=192.168.1.100:6443 --pod-network-cidr=10.244.0.0/16
 ```
 Replace `<cluster-endpoint>` with a virtual IP or DNS name if using HA, and `<network-cidr>` with the CIDR block for the pod network (e.g., `192.168.0.0/16` for Calico).
 ## Configure kubectl
