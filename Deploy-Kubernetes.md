@@ -77,7 +77,12 @@ curl -sfL https://get.k3s.io | sh -s - server --node-external-ip=192.168.1.100 -
 * Flags:
    * node-external-ip: Assign the VIP as the external IP.
    * disable traefik: Disable the default ingress controller (optional).
-2. Check Cluster Status
+2. Update `/boot/firmware/cmdline.txt`
+Add the following text to the end of the file (inline).
+```bash
+cgroup_memory=1 cgroup_enable=memory systemd.unified_cgroup_hierarchy=1
+```
+3. Check Cluster Status
 ```bash
 sudo k3s kubectl get nodes
 ```
