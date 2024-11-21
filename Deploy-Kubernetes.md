@@ -6,7 +6,7 @@ A multi-role local cluster will be established for the pi-mesh. This setup combi
 ```bash
 sudo apt install -y apt-transport-https ca-certificates curl
 ```
-Install Docker
+Install Docker (optional - might need to remove)
 1. install packages
 ```bash
 sudo apt install -y apt-transport-https ca-certificates curl software-properties-common
@@ -28,20 +28,23 @@ sudo apt install -y docker-ce docker-ce-cli containerd.io
 ```bash
 docker --version
 ```
-Install Kubernetes
-1. Add the Kubernetes package repository
+Install k3s
+1. Install k3s on the Master Node:
 ```bash
-sudo apt install -y apt-transport-https curl
-curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
-echo "deb https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+curl -sfL https://get.k3s.io | sh -s - server --node-external-ip=192.168.1.100 --disable traefik
 ```
-2. Update the package index:
+* Flags:
+   * node-external-ip: Assign the VIP as the external IP.
+   * disable traefik: Disable the default ingress controller (optional).
+2. Check Cluster Status
 ```bash
-sudo apt update
+sudo k3s kubectl get nodes
 ```
-3. Install `kubeadm`, `kubectl`, and `kubelet`
+3. Configure `kubectl` on Your System:
 ```bash
-sudo apt install -y kubeadm kubelet kubectl
+mkdir -p $HOME/.kube
+sudo cp /etc/rancher/k3s/k3s.yaml $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
 ## Disable Swap
